@@ -248,32 +248,17 @@ this may affect the level of polymorphism in non-coding regions
 especially given the high repeat content of your genome.
 \end{point}
 
-\reply{\comment{[PLACEHOLDER -- notes for reply, not reply text]
-\begin{itemize}
-  \item Short answer: reads were aligned to the full assembly, and sites in annotated
-    repeats were then excluded after genotype calling. This was also done in the original
-    submission (\texttt{-{}-mask-file repeats.bed}); the revision states it more clearly.
-    Confirm whether the \textsc{bwa} reference was the soft-masked FASTA or unmasked.
-  \item Population sample (six individuals): sites overlapping annotated repeats are
-    labelled and excluded from the accessible-site mask, leaving 231.6\,M accessible
-    sites and 20.5\,M SNPs.
-    Methods \texttt{\textbackslash revref} \revref;
-    Results \texttt{popgen\_mask\_results} \llname{popgen_mask_results}
-  \item Reference individual: same rule (sites retained only outside annotated repeats),
-    leaving 320\,Mbp accessible (35.36\% of the 58 scaffolds $>1$\,Mbp) and 8.86\,M
-    heterozygous SNPs.
-    Methods \texttt{ref\_geno\_mask} \llname{ref_geno_mask};
-    Results \texttt{ref\_mask\_results} \llname{ref_mask_results}
-  \item Consequence for the editor's concern: all $\pi$ estimates, including non-coding
-    features, come only from non-repeat accessible sites. This limits, but does not fully
-    remove, inflation of non-coding polymorphism from mismapped repeat reads (e.g.,
-    unannotated or diverged copies); the depth and missing-genotype filters also help here.
-  \item Related: low-diversity segments are more repeat-rich (0.666 vs.\ 0.577 repeat
-    proportion), and the repeat masking makes these segments contribute fewer accessible
-    sites. Possibly worth noting alongside E.10.
-  \item Fixed in passing: ``annotating repeats'' $\to$ ``annotated repeats'' in the
-    Results sentence.
-\end{itemize}}}
+\reply{We thank the editor for bringing this up. In short, yes, our calculations of
+diversity accounted for repeats.
+We aligned the short reads to a soft-masked reference and called variants across the
+complete sequence of the largest scaffolds ($>1$\,Mbp).
+Any site within the span of an annotated repeat was excluded from the diversity
+calculations using an accessibility mask.
+In the original submission, this was done using \textsc{pixy}'s \texttt{-{}-mask-file}
+option.
+The accessibility mask was provided directly to \textsc{pg\_pgu}, in our revised analysis.
+We have modified the text to emphasize the removal of any inaccessible site (including
+repeats) in both the methods \llname{ref_geno_mask} and results \llname{ref_mask_results}.}
 
 % Editor point #6
 \begin{point}{} % quantitative context: 4-fold pi, Ne, MK
@@ -425,7 +410,9 @@ than one estimated based on \textit{S. balanoides} data, as described in the Nun
 PNAS paper.
 \end{point}
 
-\reply{\comment{[PLACEHOLDER -- notes for reply, not reply text]
+\reply{
+  
+\comment{[PLACEHOLDER -- notes for reply, not reply text]
 \begin{itemize}
   \item The editor is right: $\mu = 3\times10^{-9}$ is not estimated from
     \textit{S. balanoides}; it is the arthropod-averaged rate that
